@@ -59,7 +59,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:right
 <div id="wrap"><canvas id="cv"></canvas>
 <div id="dtb"><button id="u">↶</button><button id="r">↷</button><button id="c">🗑 Tout</button><button id="d">Suppr.</button><span id="cols"></span><button id="e">✕</button></div>
 <button id="dto">✏️</button><button id="sld">✓ Terminer SL / TP</button><button id="fit" title="Recentrer">⟲</button></div>
-<div id="ord"><span class="mu">Quantité</span><input id="q" type="number" min="1" value="10" inputmode="numeric"><span style="flex:1"></span><span class="mu">Cash $ <span id="cash"></span></span></div>
+<div id="ord"><span class="mu">Quantité</span><input id="q" type="number" min="0" step="any" value="10" inputmode="decimal"><span style="flex:1"></span><span class="mu">Cash $ <span id="cash"></span></span></div>
 <div id="bar"><button id="b1"></button><button id="b2" class="green"></button><button id="fx">fx</button></div>
 <div id="pf"><h3>Portefeuille</h3><p>Cash : <b>$ <span id="pc"></span></b></p>
 <table><thead><tr><th>Position</th><th>Qté</th><th>Prix moy.</th><th>P&amp;L</th></tr></thead><tbody id="pft"></tbody></table>
@@ -68,7 +68,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:right
 <div id="nav"><button class="on" data-v="ex">Échange</button><button data-v="pf">Portefeuille</button></div>
 <div id="bk"></div><div id="sh"></div><div id="msg"></div><div id="pop"><div id="pc2"></div></div>
 <script>
-const T={AAPL:[230,'#4b5563','A','Apple'],MSFT:[420,'#0b84d6','⊞','Microsoft'],GOOGL:[175,'#4285f4','G','Alphabet'],AMZN:[210,'#e08a00','a','Amazon'],NVDA:[140,'#5a8f00','N','NVIDIA'],TSLA:[350,'#e31937','T','Tesla'],META:[600,'#1877f2','∞','Meta'],NFLX:[700,'#b20710','N','Netflix'],AMD:[160,'#2a2a2a','A','AMD'],INTC:[25,'#0071c5','i','Intel'],DIS:[110,'#113ccf','D','Disney'],KO:[62,'#e61a27','K','Coca-Cola'],PEP:[160,'#004b93','P','PepsiCo'],MCD:[300,'#da291c','M','McDonald’s'],NKE:[75,'#222','✓','Nike'],JPM:[240,'#0b3a6f','JP','JPMorgan'],V:[310,'#1a1f71','V','Visa'],WMT:[95,'#0071ce','✱','Walmart'],BA:[180,'#1d439c','B','Boeing'],PYPL:[85,'#003087','P','PayPal'],UBER:[80,'#111','U','Uber'],ADBE:[480,'#eb1000','A','Adobe'],ORCL:[170,'#c74634','O','Oracle'],CRM:[300,'#00a1e0','☁','Salesforce'],SBUX:[95,'#00704a','★','Starbucks'],COST:[950,'#e31837','C','Costco']};
+const T={'BTC-USD':[95000,'#f7931a','₿','Bitcoin'],AAPL:[230,'#4b5563','A','Apple'],MSFT:[420,'#0b84d6','⊞','Microsoft'],GOOGL:[175,'#4285f4','G','Alphabet'],AMZN:[210,'#e08a00','a','Amazon'],NVDA:[140,'#5a8f00','N','NVIDIA'],TSLA:[350,'#e31937','T','Tesla'],META:[600,'#1877f2','∞','Meta'],NFLX:[700,'#b20710','N','Netflix'],AMD:[160,'#2a2a2a','A','AMD'],INTC:[25,'#0071c5','i','Intel'],DIS:[110,'#113ccf','D','Disney'],KO:[62,'#e61a27','K','Coca-Cola'],PEP:[160,'#004b93','P','PepsiCo'],MCD:[300,'#da291c','M','McDonald’s'],NKE:[75,'#222','✓','Nike'],JPM:[240,'#0b3a6f','JP','JPMorgan'],V:[310,'#1a1f71','V','Visa'],WMT:[95,'#0071ce','✱','Walmart'],BA:[180,'#1d439c','B','Boeing'],PYPL:[85,'#003087','P','PayPal'],UBER:[80,'#111','U','Uber'],ADBE:[480,'#eb1000','A','Adobe'],ORCL:[170,'#c74634','O','Oracle'],CRM:[300,'#00a1e0','☁','Salesforce'],SBUX:[95,'#00704a','★','Starbucks'],COST:[950,'#e31837','C','Costco']};
 const $=id=>document.getElementById(id);
 let S=null;try{S=JSON.parse(localStorage.getItem('pt3'))}catch(e){}
 if(!S)S={cash:10000,pos:{},dr:{},ind:{vol:1,m20:0,m50:0}};
@@ -80,7 +80,7 @@ const C={},R={},V={},P=new Map(),last=s=>C[s][C[s].length-1].c,YS={},px=s=>YS[s]
 let sym='AAPL',tool=null,cur=null,sel=null,slEdit=0,dtOff=0,col='#fbbf24',W=0,H=0,mode='',moved=0,lp=0,lx=0,ly=0,sx=0,sy=0,hs=null,pv=null;
 for(const s in T){C[s]=gen(T[s][0]);YS[s]={st:'wait',pc:null,ts:0,busy:0,fe:0,nf:0};const d=document.createElement('div');d.className='it';d.id='i'+s;
 d.innerHTML=`<div class="ci" style="background:${T[s][1]}">${T[s][2]}</div><div style="font-size:10px;font-weight:600">${s}</div><div id="p${s}" class="mu"></div>`;
-d.onclick=()=>{sym=s;cur=null;sel=null;slEdit=0;dt();upd();refresh(s)};$('car').appendChild(d)}
+d.onclick=()=>{if((sym==='BTC-USD')!==(s==='BTC-USD'))$('q').value=s==='BTC-USD'?'0.01':'10';sym=s;cur=null;sel=null;slEdit=0;dt();upd();refresh(s)};$('car').appendChild(d)}
 ['#fbbf24','#ef4444','#22c55e','#3b82f6','#a855f7','#e5e7eb'].forEach(c=>{const s=document.createElement('button');s.className='sw'+(c===col?' sel':'');s.style.background=c;
 s.onclick=()=>{col=c;[...$('cols').children].forEach(z=>z.classList.toggle('sel',z===s));if(sel){sel.c=c;save()}draw()};$('cols').appendChild(s)});
 const cv=$('cv'),x=cv.getContext('2d');
@@ -194,7 +194,7 @@ let tm;function toast(t){const m=$('msg');m.textContent=t;m.style.display='block
 const Q=[];function nxt(){const h=Q.shift();if(!h){$('pop').style.display='none';return}$('pc2').innerHTML=h;$('pop').style.display='grid'}
 function pop(s,pl,pr,p,why){const w=pl>=0;Q.push(`<div style="font-size:40px">${w?'🎉':'📉'}</div><h2 class="${w?'up':'dn'}" style="margin:8px 0">Vous avez ${w?'gagné':'perdu'} : ${w?'+':'−'}$${fmt(Math.abs(pl))}</h2><p class="mu" style="margin:0 0 14px">${T[s][3]} (${s}) · ${why}<br>${p.q>0?'Achat':'Vente'} à ${fmt(p.a)} → clôture à ${fmt(pr)}</p><button class="green" onclick="nxt()" style="width:100%;color:#fff;border:0;padding:12px">OK</button>`);if($('pop').style.display!=='grid')nxt()}
 function close(s,why){const p=S.pos[s];if(!p)return;const pr=last(s),pl=(pr-p.a)*p.q;S.cash+=p.q*pr;delete S.pos[s];if(s===sym)slEdit=0;save();pop(s,pl,pr,p,why||'Clôture manuelle')}
-function trade(sd){if(YS[sym].st!=='live')return toast('Cours indisponible pour le moment');const q=Math.floor(+$('q').value),p=last(sym);if(!(q>0))return toast('Quantité invalide');
+function trade(sd){if(YS[sym].st!=='live')return toast('Cours indisponible pour le moment');const v0=+$('q').value,q=sym==='BTC-USD'?Math.floor(v0*1e6)/1e6:Math.floor(v0),p=last(sym);if(!(q>0))return toast('Quantité invalide');
 if(sd>0&&q*p>S.cash)return toast('Cash insuffisant');S.cash-=sd*q*p;S.pos[sym]={q:sd*q,a:p,sl:null,tp:null};save();draw();upd()}
 $('b1').onclick=()=>S.pos[sym]?slSheet():trade(-1);
 $('b2').onclick=()=>{if(S.pos[sym]){if(YS[sym].st!=='live')return toast('Cours indisponible pour le moment');close(sym);draw();upd()}else trade(1)};
