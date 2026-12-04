@@ -234,9 +234,9 @@ const AT=[
  p=>'https://query2.finance.yahoo.com'+p,
  p=>'https://corsproxy.io/?'+encodeURIComponent('https://query1.finance.yahoo.com'+p),
  p=>'https://api.allorigins.win/raw?url='+encodeURIComponent('https://query1.finance.yahoo.com'+p)];
-let ai=0;
-async function yget(p){let er;for(let k=0;k<AT.length;k++){const r=(ai+k)%AT.length,ct=new AbortController(),to=setTimeout(()=>ct.abort(),7000);
-try{const res=await fetch(AT[r](p),{signal:ct.signal,cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const j=await res.json();if(!j.chart||j.chart.error||!j.chart.result)throw new Error('format');ai=r;return j}catch(e){er=e}finally{clearTimeout(to)}}throw er}
+let ai=0,WK='https://trading.igore-gonzola789.workers.dev';try{WK=localStorage.getItem('ptw')||WK}catch(e){}
+async function yget(p){let er;const A=WK?[q=>WK.replace(/\/+$/,'')+q,...AT]:AT;for(let k=0;k<A.length;k++){const r=(ai+k)%A.length,ct=new AbortController(),to=setTimeout(()=>ct.abort(),7000);
+try{const res=await fetch(A[r](p),{signal:ct.signal,cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);const j=await res.json();if(!j.chart||j.chart.error||!j.chart.result)throw new Error('format');ai=r;return j}catch(e){er=e}finally{clearTimeout(to)}}throw er}
 function parse(j){const r=j.chart.result[0],q=r.indicators.quote[0],m=r.meta,k=[];
 for(let i=0;i<r.timestamp.length;i++){const o=q.open[i],h=q.high[i],l=q.low[i],c=q.close[i];if(o==null||h==null||l==null||c==null)continue;k.push({t:r.timestamp[i]*1000,o,c,h,l,v:q.volume[i]||0})}
 if(!k.length)throw new Error('vide');return{k,px:m.regularMarketPrice,pc:m.chartPreviousClose}}
@@ -254,8 +254,10 @@ finally{q.busy=0;draw();upd()}}
 function banner(){const q=YS[sym],e=$('src');let t,c='var(--mu)';
 if(q.st==='live'){const a=C[sym],age=(Date.now()-a[a.length-1].t)/6e4;if(age<5){t='● Yahoo Finance · en direct';c='var(--up)'}else t='Marché fermé · dernier cours '+lbl(a[a.length-1].t)}
 else if(q.st==='wait')t='Connexion à Yahoo Finance…';
-else{t='Yahoo Finance injoignable · nouvel essai en cours';c='var(--dn)'}
+else{t='Yahoo injoignable · touche ici pour ajouter ton relais';c='var(--dn)'}
 e.textContent=t;e.style.color=c}
+$('src').style.cursor='pointer';
+$('src').onclick=()=>{if(YS[sym].st==='live')return;const u=prompt('Adresse de ton relais Cloudflare (https://…workers.dev) :',WK);if(u===null)return;WK=u.trim();try{localStorage.setItem('ptw',WK)}catch(e){}ai=0;for(const k in YS){const q=YS[k];if(q.st!=='live')q.st='wait';q.fe=0}refresh(sym);upd()};
 function refresh(s){const q=YS[s];if(q.busy||(q.st==='live'&&Date.now()-q.ts<4000))return;load(s)}
 let rot=0;
 setInterval(()=>{if(document.hidden)return;refresh(sym);for(const s in S.pos)refresh(s);const ks=Object.keys(T).filter(s=>s!==sym);refresh(ks[rot++%ks.length])},4000);
