@@ -19,6 +19,8 @@ button{background:var(--pn);border:1px solid var(--bd);border-radius:10px;paddin
 .it{flex:none;width:58px;text-align:center;font-size:11px;cursor:pointer}
 .ci{width:40px;height:40px;border-radius:50%;margin:0 auto 3px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;border:3px solid transparent;box-sizing:border-box}
 .it.sel .ci{border-color:var(--ac)}
+.rw{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);cursor:pointer}
+.rb{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;flex:none}
 #hd{display:flex;justify-content:space-between;align-items:baseline;padding:4px 14px;flex:none}
 #h1{font-size:18px;font-weight:700}
 #wrap{flex:1;min-height:0;position:relative;border-top:1px solid var(--bd)}
@@ -69,9 +71,12 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:right
 <div id="bk"></div><div id="sh"></div><div id="msg"></div><div id="pop"><div id="pc2"></div></div>
 <script>
 const T={'BTC-USD':[95000,'#f7931a','₿','Bitcoin'],AAPL:[230,'#4b5563','A','Apple'],MSFT:[420,'#0b84d6','⊞','Microsoft'],GOOGL:[175,'#4285f4','G','Alphabet'],AMZN:[210,'#e08a00','a','Amazon'],NVDA:[140,'#5a8f00','N','NVIDIA'],TSLA:[350,'#e31937','T','Tesla'],META:[600,'#1877f2','∞','Meta'],NFLX:[700,'#b20710','N','Netflix'],AMD:[160,'#2a2a2a','A','AMD'],INTC:[25,'#0071c5','i','Intel'],DIS:[110,'#113ccf','D','Disney'],KO:[62,'#e61a27','K','Coca-Cola'],PEP:[160,'#004b93','P','PepsiCo'],MCD:[300,'#da291c','M','McDonald’s'],NKE:[75,'#222','✓','Nike'],JPM:[240,'#0b3a6f','JP','JPMorgan'],V:[310,'#1a1f71','V','Visa'],WMT:[95,'#0071ce','✱','Walmart'],BA:[180,'#1d439c','B','Boeing'],PYPL:[85,'#003087','P','PayPal'],UBER:[80,'#111','U','Uber'],ADBE:[480,'#eb1000','A','Adobe'],ORCL:[170,'#c74634','O','Oracle'],CRM:[300,'#00a1e0','☁','Salesforce'],SBUX:[95,'#00704a','★','Starbucks'],COST:[950,'#e31837','C','Costco']};
+const DEF=Object.keys(T);
+`AVGO|Broadcom;CSCO|Cisco;IBM|IBM;QCOM|Qualcomm;TXN|Texas Instruments;AMAT|Applied Materials;MU|Micron;NOW|ServiceNow;INTU|Intuit;PANW|Palo Alto Networks;SNPS|Synopsys;CDNS|Cadence;LRCX|Lam Research;KLAC|KLA;ADI|Analog Devices;MRVL|Marvell;NXPI|NXP;ON|ON Semiconductor;SHOP|Shopify;SNOW|Snowflake;PLTR|Palantir;ABNB|Airbnb;DASH|DoorDash;COIN|Coinbase;NET|Cloudflare;CRWD|CrowdStrike;ZS|Zscaler;DDOG|Datadog;TEAM|Atlassian;WDAY|Workday;FTNT|Fortinet;MDB|MongoDB;ROKU|Roku;SPOT|Spotify;ZM|Zoom;DOCU|DocuSign;TWLO|Twilio;PINS|Pinterest;SNAP|Snap;RBLX|Roblox;U|Unity;EA|Electronic Arts;TTWO|Take-Two;CMCSA|Comcast;T|AT&T;VZ|Verizon;TMUS|T-Mobile;WBD|Warner Bros. Discovery;SONY|Sony;HPQ|HP;DELL|Dell;SMCI|Super Micro;ARM|Arm Holdings;ANET|Arista Networks;ADSK|Autodesk;BAC|Bank of America;WFC|Wells Fargo;C|Citigroup;GS|Goldman Sachs;MS|Morgan Stanley;BLK|BlackRock;SCHW|Charles Schwab;AXP|American Express;MA|Mastercard;BRK-B|Berkshire Hathaway;USB|U.S. Bancorp;PNC|PNC Financial;COF|Capital One;SPGI|S&P Global;MCO|Moody’s;CME|CME Group;ICE|Intercontinental Exchange;PGR|Progressive;MET|MetLife;AIG|AIG;HOOD|Robinhood;SOFI|SoFi;JNJ|Johnson & Johnson;UNH|UnitedHealth;LLY|Eli Lilly;PFE|Pfizer;MRK|Merck;ABBV|AbbVie;TMO|Thermo Fisher;ABT|Abbott;DHR|Danaher;BMY|Bristol-Myers Squibb;AMGN|Amgen;GILD|Gilead;CVS|CVS Health;MDT|Medtronic;ISRG|Intuitive Surgical;VRTX|Vertex;REGN|Regeneron;MRNA|Moderna;BIIB|Biogen;ZTS|Zoetis;SYK|Stryker;BSX|Boston Scientific;HCA|HCA Healthcare;CI|Cigna;HD|Home Depot;LOW|Lowe’s;TGT|Target;PG|Procter & Gamble;CL|Colgate-Palmolive;MDLZ|Mondelez;KHC|Kraft Heinz;GIS|General Mills;PM|Philip Morris;MO|Altria;EL|Estée Lauder;LULU|Lululemon;CMG|Chipotle;YUM|Yum! Brands;DPZ|Domino’s;MAR|Marriott;HLT|Hilton;BKNG|Booking;EXPE|Expedia;F|Ford;GM|General Motors;RIVN|Rivian;LCID|Lucid;TM|Toyota;HMC|Honda;DE|Deere;CAT|Caterpillar;DG|Dollar General;DLTR|Dollar Tree;ROST|Ross Stores;TJX|TJX;ETSY|Etsy;EBAY|eBay;CHWY|Chewy;BBY|Best Buy;KR|Kroger;STZ|Constellation Brands;MNST|Monster Beverage;KDP|Keurig Dr Pepper;HSY|Hershey;TSN|Tyson Foods;LMT|Lockheed Martin;RTX|RTX;NOC|Northrop Grumman;GD|General Dynamics;GE|GE Aerospace;HON|Honeywell;MMM|3M;UPS|UPS;FDX|FedEx;UNP|Union Pacific;CSX|CSX;DAL|Delta Air Lines;UAL|United Airlines;AAL|American Airlines;LUV|Southwest Airlines;XOM|Exxon Mobil;CVX|Chevron;COP|ConocoPhillips;SLB|SLB;OXY|Occidental;EOG|EOG Resources;PSX|Phillips 66;MPC|Marathon Petroleum;VLO|Valero;KMI|Kinder Morgan;NEE|NextEra Energy;DUK|Duke Energy;SO|Southern Company;D|Dominion Energy;AMT|American Tower;PLD|Prologis;O|Realty Income;SPG|Simon Property;LIN|Linde;FCX|Freeport-McMoRan;NEM|Newmont;DOW|Dow;APD|Air Products;SHW|Sherwin-Williams;NUE|Nucor;BABA|Alibaba;JD|JD.com;PDD|PDD Holdings;BIDU|Baidu;NIO|NIO;TSM|TSMC;ASML|ASML;SAP|SAP;NVO|Novo Nordisk;AZN|AstraZeneca;SHEL|Shell;BP|BP;UL|Unilever;DEO|Diageo;NVS|Novartis;SNY|Sanofi (ADR);MELI|MercadoLibre;SE|Sea Limited;SPY|ETF S&P 500;QQQ|ETF Nasdaq 100;DIA|ETF Dow Jones;IWM|ETF Russell 2000;VTI|ETF Marché US total;GLD|Or (ETF GLD);SLV|Argent (ETF SLV);USO|Pétrole (ETF USO);ETH-USD|Ethereum;SOL-USD|Solana;XRP-USD|XRP;DOGE-USD|Dogecoin;MC.PA|LVMH;OR.PA|L’Oréal;RMS.PA|Hermès;AIR.PA|Airbus;SAN.PA|Sanofi;BNP.PA|BNP Paribas;TTE.PA|TotalEnergies;KER.PA|Kering;SU.PA|Schneider Electric;AI.PA|Air Liquide;DG.PA|Vinci;CS.PA|AXA;GLE.PA|Société Générale;ORA.PA|Orange;RI.PA|Pernod Ricard;STLAP.PA|Stellantis;RNO.PA|Renault;CAP.PA|Capgemini;DSY.PA|Dassault Systèmes;EL.PA|EssilorLuxottica;SGO.PA|Saint-Gobain;ENGI.PA|Engie;VIE.PA|Veolia;BN.PA|Danone;ML.PA|Michelin;STMPA.PA|STMicroelectronics;ACA.PA|Crédit Agricole;PUB.PA|Publicis;HO.PA|Thales;SAF.PA|Safran`.split(';').forEach(r=>{const i=r.indexOf('|'),k=r.slice(0,i),n=r.slice(i+1);if(T[k])return;let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%360;const b=k.split('.')[0].replace(/-USD$/,'');T[k]=[100,'hsl('+h+',55%,38%)',b.length<=2?b:b.slice(0,2),n]});
 const $=id=>document.getElementById(id);
 let S=null;try{S=JSON.parse(localStorage.getItem('pt3'))}catch(e){}
 if(!S)S={cash:10000,pos:{},dr:{},ind:{vol:1,m20:0,m50:0}};
+if(!Array.isArray(S.wl))S.wl=DEF.slice();S.wl=S.wl.filter(s=>T[s]);
 const save=()=>{try{localStorage.setItem('pt3',JSON.stringify(S))}catch(e){}};
 const fmt=n=>n.toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
 const TFS={'1m':{i:'1m',r:'5d',u:'1d',ms:6e4,l:'1 min'},'5m':{i:'5m',r:'1mo',u:'1d',ms:3e5,l:'5 min'},'15m':{i:'15m',r:'1mo',u:'5d',ms:9e5,l:'15 min'},'1h':{i:'60m',r:'6mo',u:'5d',ms:36e5,l:'1 heure'},'1j':{i:'1d',r:'2y',u:'1mo',ms:864e5,l:'1 jour'}};
@@ -79,10 +84,12 @@ let TF='1m';try{TF=localStorage.getItem('ptf')||'1m'}catch(e){}if(!TFS[TF])TF='1
 const RW=54,BH=22,PT=10,cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const gen=p=>[{o:p,c:p,h:p,l:p,v:0,t:Date.now()}];
 const C={},R={},V={},P=new Map(),last=s=>C[s][C[s].length-1].c,YS={},px=s=>YS[s].st==='live'||!S.pos[s]?last(s):S.pos[s].a;
-let sym='AAPL',tool=null,cur=null,sel=null,slEdit=0,dtOff=0,col='#fbbf24',W=0,H=0,mode='',moved=0,lp=0,lx=0,ly=0,sx=0,sy=0,hs=null,pv=null;
-for(const s in T){C[s]=gen(T[s][0]);YS[s]={st:'wait',pc:null,ts:0,busy:0,fe:0,nf:0};const d=document.createElement('div');d.className='it';d.id='i'+s;
-d.innerHTML=`<div class="ci" style="background:${T[s][1]}">${T[s][2]}</div><div style="font-size:10px;font-weight:600">${s}</div><div id="p${s}" class="mu"></div>`;
-d.onclick=()=>{if((sym==='BTC-USD')!==(s==='BTC-USD'))$('q').value=s==='BTC-USD'?'0.01':'10';sym=s;cur=null;sel=null;slEdit=0;dt();upd();refresh(s)};$('car').appendChild(d)}
+let sym='AAPL',tool=null,cur=null,sel=null,slEdit=0,dtOff=0,col='#fbbf24',W=0,H=0,mode='',moved=0,lp=0,lx=0,ly=0,sx=0,sy=0,hs=null,pv=null,gy=0;
+const isC=s=>s.endsWith('-USD');
+for(const s in T){C[s]=gen(T[s][0]);YS[s]={st:'wait',pc:null,ts:0,busy:0,fe:0,nf:0}}
+function go(s){if(isC(sym)!==isC(s))$('q').value=isC(s)?'0.01':'10';sym=s;cur=null;sel=null;slEdit=0;dt();upd();refresh(s)}
+function renderCar(){const c=$('car');c.innerHTML='<div class="it" id="isr"><div class="ci" style="background:var(--pn);border-color:var(--bd)">🔍</div><div style="font-size:10px;font-weight:600">Tous</div><div class="mu">'+Object.keys(T).length+'</div></div>';$('isr').onclick=listSheet;
+S.wl.forEach(s=>{const d=document.createElement('div');d.className='it';d.id='i'+s;d.innerHTML=`<div class="ci" style="background:${T[s][1]}">${T[s][2]}</div><div style="font-size:10px;font-weight:600">${s.replace(/\.PA$|-USD$/,'')}</div><div id="p${s}" class="mu"></div>`;d.onclick=()=>go(s);c.appendChild(d)})}
 ['#fbbf24','#ef4444','#22c55e','#3b82f6','#a855f7','#e5e7eb'].forEach(c=>{const s=document.createElement('button');s.className='sw'+(c===col?' sel':'');s.style.background=c;
 s.onclick=()=>{col=c;[...$('cols').children].forEach(z=>z.classList.toggle('sel',z===s));if(sel){sel.c=c;save()}draw()};$('cols').appendChild(s)});
 const cv=$('cv'),x=cv.getContext('2d');
@@ -135,7 +142,7 @@ const po=S.pos[sym],mny=p=>{const v=(p-po.a)*po.q;return(v>=0?'+':'−')+'$'+fmt
 const l=last(sym);x.strokeStyle=g('--ac');x.lineWidth=1;x.setLineDash([3,3]);x.beginPath();x.moveTo(0,Y(l));x.lineTo(pw,Y(l));x.stroke();x.setLineDash([]);
 (S.dr[sym]||[]).forEach(d=>shape(d,g));if(cur)shape(cur,g);
 if(sel&&(S.dr[sym]||[]).includes(sel))hnd(sel).forEach(([hx,hy])=>{x.beginPath();x.arc(hx,hy,8,0,7);x.fillStyle=g('--bg');x.fill();x.strokeStyle=g('--ac');x.lineWidth=2;x.setLineDash([]);x.stroke()});
-x.restore();const ty=cl(Y(l),PT,pb-10);x.fillStyle=g('--ac');x.fillRect(pw,ty-10,RW,20);x.fillStyle='#fff';x.fillText(l.toFixed(2),pw+4,ty+4)}
+x.restore();const ty=cl(Y(l),PT,pb-10);x.fillStyle=g('--ac');x.fillRect(pw,ty-10,RW,20);x.fillStyle='#fff';x.fillText(l.toFixed(2),pw+4,ty+4);const q2=S.pos[sym];if(q2)for(const[u,c]of[['sl','#ef4444'],['tp','#22c55e']])if(q2[u]){const yy=cl(Y(q2[u]),PT,pb-10);x.fillStyle=c;x.fillRect(pw,yy-10,RW,20);x.fillStyle='#fff';x.fillText(q2[u].toFixed(2),pw+4,yy+4)}}
 function add(d){(S.dr[sym]=S.dr[sym]||[]).push(d);R[sym]=[];save();dt()}
 function dt(){const has=(S.dr[sym]||[]).length||(R[sym]||[]).length,sw=tool||sel||has;$('dtb').style.display=!dtOff&&sw?'flex':'none';$('dto').style.display=dtOff&&has?'block':'none';$('d').style.display=sel?'':'none';draw()}
 function txt(e,p){const r=cv.getBoundingClientRect(),i=document.createElement('input');i.className='in';
@@ -156,7 +163,7 @@ if(P.size>2)return;
 lx=sx=px;ly=sy=py;moved=0;
 if(px>W-RW){mode='axY';return}
 if(py>H-BH){mode='axX';return}
-const po=S.pos[sym];if(slEdit&&po){for(const u of['sl','tp'])if(po[u]&&Math.abs(py-Y(po[u]))<26){mode=u;return}}
+const po=S.pos[sym];if(slEdit&&po){let bu=null,bd=32;for(const u of['sl','tp'])if(po[u]){const dd=Math.abs(py-Y(po[u]));if(dd<bd){bd=dd;bu=u}}if(bu){mode=bu;gy=Y(po[bu])-py;return}}
 if(tool){const p=[TX(px),iY(py)];
 if(tool==='h'){tool=null;add({t:'h',p:p[1],c:col});return}
 if(tool==='text'){txt(e,p);mode='';return}
@@ -173,7 +180,7 @@ if(P.size!==1)return;
 if(mode==='draw')cur.b=[TX(px),iY(py)];
 else if(mode==='axY')zoomY(Math.exp(-(py-ly)*.006),PT+(H-BH-PT)/2);
 else if(mode==='axX')zoomX(Math.exp((px-lx)*.006),(W-RW)/2);
-else if((mode==='sl'||mode==='tp')&&S.pos[sym]){const po=S.pos[sym],l=last(sym),L=po.q>0,p=iY(py),up=(mode==='tp')===L;po[mode]=up?Math.max(p,l*1.0001):Math.min(p,l*.9999)}
+else if((mode==='sl'||mode==='tp')&&S.pos[sym]){const po=S.pos[sym],l=last(sym),L=po.q>0,p=iY(py+gy),up=(mode==='tp')===L;po[mode]=up?cl(p,l*1.0005,l*20):cl(p,l*.05,l*.9995)}
 else if(mode==='hs'&&sel){if(sel.t==='h')sel.p=iY(py);else{sel[hs[2]][0]=TX(px);sel[hs[3]][1]=iY(py)}}
 else if(mode==='move'&&sel){const di=TX(px)-TX(lx),dp=iY(py)-iY(ly);if(sel.t==='h')sel.p+=dp;else for(const u of['a','b'])if(sel[u]){sel[u][0]+=di;sel[u][1]+=dp}}
 else if(mode==='pan'){if(!moved){if(Math.hypot(px-sx,py-sy)<8)return;moved=1;clearTimeout(lp);lx=px;ly=py}v.ix0-=(px-lx)/v.cw;v.py0+=(py-ly)/v.k}
@@ -195,8 +202,8 @@ $('e').onclick=()=>{tool=null;sel=null;dtOff=1;dt()};$('dto').onclick=()=>{dtOff
 let tm;function toast(t){const m=$('msg');m.textContent=t;m.style.display='block';clearTimeout(tm);tm=setTimeout(()=>m.style.display='none',2500)}
 const Q=[];function nxt(){const h=Q.shift();if(!h){$('pop').style.display='none';return}$('pc2').innerHTML=h;$('pop').style.display='grid'}
 function pop(s,pl,pr,p,why){const w=pl>=0;Q.push(`<div style="font-size:40px">${w?'🎉':'📉'}</div><h2 class="${w?'up':'dn'}" style="margin:8px 0">Vous avez ${w?'gagné':'perdu'} : ${w?'+':'−'}$${fmt(Math.abs(pl))}</h2><p class="mu" style="margin:0 0 14px">${T[s][3]} (${s}) · ${why}<br>${p.q>0?'Achat':'Vente'} à ${fmt(p.a)} → clôture à ${fmt(pr)}</p><button class="green" onclick="nxt()" style="width:100%;color:#fff;border:0;padding:12px">OK</button>`);if($('pop').style.display!=='grid')nxt()}
-function close(s,why){const p=S.pos[s];if(!p)return;const pr=last(s),pl=(pr-p.a)*p.q;S.cash+=p.q*pr;delete S.pos[s];if(s===sym)slEdit=0;save();pop(s,pl,pr,p,why||'Clôture manuelle')}
-function trade(sd){if(YS[sym].st!=='live')return toast('Cours indisponible pour le moment');const v0=+$('q').value,q=sym==='BTC-USD'?Math.floor(v0*1e6)/1e6:Math.floor(v0),p=last(sym);if(!(q>0))return toast('Quantité invalide');
+function close(s,why,lv){const p=S.pos[s];if(!p)return;const pr=lv??last(s),pl=(pr-p.a)*p.q;S.cash+=p.q*pr;delete S.pos[s];if(s===sym)slEdit=0;save();pop(s,pl,pr,p,why||'Clôture manuelle')}
+function trade(sd){if(YS[sym].st!=='live')return toast('Cours indisponible pour le moment');const v0=+$('q').value,q=isC(sym)?Math.floor(v0*1e6)/1e6:Math.floor(v0),p=last(sym);if(!(q>0))return toast('Quantité invalide');
 if(sd>0&&q*p>S.cash)return toast('Cash insuffisant');S.cash-=sd*q*p;S.pos[sym]={q:sd*q,a:p,sl:null,tp:null};save();draw();upd()}
 $('b1').onclick=()=>S.pos[sym]?slSheet():trade(-1);
 $('b2').onclick=()=>{if(S.pos[sym]){if(YS[sym].st!=='live')return toast('Cours indisponible pour le moment');close(sym);draw();upd()}else trade(1)};
@@ -221,7 +228,7 @@ if(!p)size();upd()});
 $('rs').onclick=()=>{S.cash=10000;S.pos={};save();upd()};
 $('pft').onclick=e=>{const r=e.target.closest('tr');if(r&&r.dataset.s){sym=r.dataset.s;sel=null;slEdit=0;document.querySelector('#nav button').click()}};
 function upd(){const a=C[sym],l=last(sym),po=S.pos[sym];let eq=S.cash;banner();
-for(const s in T){$('p'+s).textContent=YS[s].st==='live'?fmt(last(s)):'…';$('i'+s).classList.toggle('sel',s===sym);if(S.pos[s])eq+=S.pos[s].q*px(s)}
+for(const s in T){const e=$('p'+s);if(e){e.textContent=YS[s].st==='live'?fmt(last(s)):'…';$('i'+s).classList.toggle('sel',s===sym)}if(S.pos[s])eq+=S.pos[s].q*px(s)}
 $('eq').textContent='$ '+fmt(eq);$('cash').textContent=fmt(S.cash);
 if(YS[sym].st!=='live'){$('h1').textContent=sym+' = …';$('h2').textContent=YS[sym].st==='wait'?'Chargement…':'Indisponible'}
 else if(po){const pl=(l-po.a)*po.q;$('h1').innerHTML=`Profit : <span class="${pl>=0?'up':'dn'}">${pl>=0?'+':''}$${fmt(pl)}</span>`;$('h2').textContent=`${sym} = $${fmt(l)}`}
@@ -251,7 +258,7 @@ q.pc=pc||null;q.st='live';if(W>0)fit(s);else q.nf=1}
 else{const a=C[s],vw=V[s],o=a.length,fl=vw&&o-1<=vw.ix0+(W-RW)/vw.cw;let i=a.findIndex(c=>c.t>=k[0].t);if(i<0)i=o;C[s]=a.slice(0,i).concat(k);if(fl&&vw)vw.ix0+=C[s].length-o;if(d.pc)q.pc=d.pc}
 q.ts=Date.now();q.fe=0;
 const po=S.pos[s],pr=last(s);
-if(po){const lg=po.q>0,w=po.tp&&(lg?pr>=po.tp:pr<=po.tp),zz=po.sl&&(lg?pr<=po.sl:pr>=po.sl);if(w||zz)close(s,w?'Take profit atteint':'Stop loss déclenché')}
+if(po){const lg=po.q>0,w=po.tp&&(lg?pr>=po.tp:pr<=po.tp),zz=po.sl&&(lg?pr<=po.sl:pr>=po.sl);if(w||zz)close(s,zz?'Stop loss déclenché':'Take profit atteint',zz?po.sl:po.tp)}
 }catch(e){q.fe++;if(q.st==='wait')q.st='fail';else if(q.fe>=3&&q.st==='live')q.st='fail'}
 finally{q.busy=0;draw();upd()}}
 function banner(){const q=YS[sym],e=$('src');let t,c='var(--mu)';
@@ -265,12 +272,16 @@ function tfSheet(){open(`<div style="display:flex;justify-content:space-between;
 function setTF(k){if(k===TF){shut();return}TF=k;try{localStorage.setItem('ptf',k)}catch(e){}
 for(const s in T){C[s]=gen(T[s][0]);delete V[s];const q=YS[s];q.st='wait';q.fe=0;q.ts=0;q.nf=0}
 cur=null;sel=null;$('tf').textContent=TFS[TF].l+' ▾';shut();size();upd();warm()}
+function fillList(){const q=($('sq').value||'').trim().toLowerCase();let h='';for(const s in T){const nm=T[s][3];if(q&&!(s.toLowerCase().includes(q)||nm.toLowerCase().includes(q)))continue;h+=`<div class="rw" data-o="${s}"><span class="rb" style="background:${T[s][1]}">${T[s][2]}</span><span style="flex:1"><b>${s}</b> <span class="mu">${nm}</span></span><button data-w="${s}">${S.wl.includes(s)?'★':'☆'}</button></div>`}$('sl2').innerHTML=h||'<p class="mu">Aucun résultat</p>'}
+function listSheet(){open(`<div style="display:flex;justify-content:space-between;align-items:center"><h3>${Object.keys(T).length} entreprises</h3><button data-x="1">✕</button></div><input id="sq" class="in" placeholder="Rechercher un nom ou un symbole" autocomplete="off"><p class="mu" style="margin:0 0 6px">Touche une ligne pour l’ouvrir, ★ pour l’ajouter ou la retirer du carrousel.</p><div id="sl2"></div>`);$('sq').oninput=fillList;
+$('sl2').onclick=e=>{const w=e.target.closest('[data-w]');if(w){const s=w.dataset.w,i=S.wl.indexOf(s);if(i>=0)S.wl.splice(i,1);else S.wl.push(s);save();renderCar();upd();fillList();return}
+const o=e.target.closest('[data-o]');if(o){const s=o.dataset.o;if(!S.wl.includes(s)){S.wl.unshift(s);save();renderCar()}shut();go(s);$('car').scrollLeft=0}};fillList()}
 function refresh(s){const q=YS[s];if(q.busy||(q.st==='live'&&Date.now()-q.ts<4000))return;load(s)}
 let rot=0;
-setInterval(()=>{if(document.hidden)return;refresh(sym);for(const s in S.pos)refresh(s);const ks=Object.keys(T).filter(s=>s!==sym);refresh(ks[rot++%ks.length])},4000);
+setInterval(()=>{if(document.hidden)return;refresh(sym);for(const s in S.pos)refresh(s);const ks=S.wl.filter(s=>s!==sym);if(ks.length)refresh(ks[rot++%ks.length])},4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(sym)});
-async function warm(){const o=[sym,...Object.keys(T).filter(s=>s!==sym)];let i=0,bad=0;
+async function warm(){const o=[sym,...S.wl.filter(s=>s!==sym)];let i=0,bad=0;
 const w=async()=>{while(i<o.length&&bad<3){const s=o[i++];await load(s);bad=YS[s].st==='fail'?bad+1:0}};
 await Promise.all([w(),w(),w()])}warm();
-size();upd();dt();$('tf').textContent=TFS[TF].l+' ▾';$('tf').onclick=tfSheet;
+renderCar();size();upd();dt();$('tf').textContent=TFS[TF].l+' ▾';$('tf').onclick=tfSheet;
 </script></body></html>
