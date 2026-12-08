@@ -42,6 +42,13 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;-webki
 #nav button{flex:1;border:0;border-radius:0;background:none;color:var(--mu);padding:10px}
 #nav button.on{color:var(--tx);font-weight:700}
 #pf{display:none;flex:1;overflow:auto;padding:14px}
+#ap{display:none;flex:1;overflow:auto;padding:14px}
+#ap p{margin:6px 0}#ap h3{margin:0 0 6px}
+.seg{display:flex;gap:8px;margin-bottom:12px}.seg button{flex:1;padding:9px}.seg button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:12px}
+.rowc{display:flex;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}
+.pc{display:flex;gap:12px;align-items:center}.pc .pt{width:110px;flex:none}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;color:#fff;white-space:nowrap}.tag.bull{background:var(--up)}.tag.bear{background:var(--dn)}
 #bk{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
 #sh{display:none;position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--bd);border-radius:18px 18px 0 0;padding:14px 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:21;max-height:80%;overflow:auto}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 16px}
@@ -67,7 +74,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:6px 4px;text-align:right
 <table><thead><tr><th>Position</th><th>Qté</th><th>Prix moy.</th><th>P&amp;L</th></tr></thead><tbody id="pft"></tbody></table>
 <p class="mu">Touche une ligne pour ouvrir son graphique. Cours Yahoo Finance (parfois différés de quelques minutes). Argent virtuel, aucun argent réel.</p>
 <button id="rs">Réinitialiser le compte (10 000 $)</button></div>
-<div id="nav"><button class="on" data-v="ex">Échange</button><button data-v="pf">Portefeuille</button></div>
+<div id="ap"></div>
+<div id="nav"><button class="on" data-v="ex">Échange</button><button data-v="pf">Portefeuille</button><button data-v="ap">Apprendre</button></div>
 <div id="bk"></div><div id="sh"></div><div id="msg"></div><div id="pop"><div id="pc2"></div></div>
 <script>
 const T={'BTC-USD':[95000,'#f7931a','₿','Bitcoin'],AAPL:[230,'#4b5563','A','Apple'],MSFT:[420,'#0b84d6','⊞','Microsoft'],GOOGL:[175,'#4285f4','G','Alphabet'],AMZN:[210,'#e08a00','a','Amazon'],NVDA:[140,'#5a8f00','N','NVIDIA'],TSLA:[350,'#e31937','T','Tesla'],META:[600,'#1877f2','∞','Meta'],NFLX:[700,'#b20710','N','Netflix'],AMD:[160,'#2a2a2a','A','AMD'],INTC:[25,'#0071c5','i','Intel'],DIS:[110,'#113ccf','D','Disney'],KO:[62,'#e61a27','K','Coca-Cola'],PEP:[160,'#004b93','P','PepsiCo'],MCD:[300,'#da291c','M','McDonald’s'],NKE:[75,'#222','✓','Nike'],JPM:[240,'#0b3a6f','JP','JPMorgan'],V:[310,'#1a1f71','V','Visa'],WMT:[95,'#0071ce','✱','Walmart'],BA:[180,'#1d439c','B','Boeing'],PYPL:[85,'#003087','P','PayPal'],UBER:[80,'#111','U','Uber'],ADBE:[480,'#eb1000','A','Adobe'],ORCL:[170,'#c74634','O','Oracle'],CRM:[300,'#00a1e0','☁','Salesforce'],SBUX:[95,'#00704a','★','Starbucks'],COST:[950,'#e31837','C','Costco']};
@@ -221,10 +229,10 @@ if(d.sl==='ok'||d.sl==='mv'){const mv=d.sl==='mv',df=Math.abs(po.q)*l*.005,rd=id
 if((a!==null&&!(a>0))||(t!==null&&!(t>0)))return toast('Montant invalide');const sl=a===null?null:po.a-a/po.q,tp=t===null?null:po.a+t/po.q;if((sl!==null&&sl<=0)||(tp!==null&&tp<=0))return toast('Montant trop élevé');po.sl=sl;po.tp=tp;if(mv)slEdit=1}else{po.sl=null;po.tp=null}
 save();shut();draw();upd()}};
 $('fx').onclick=tools;
-document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const p=b.dataset.v==='pf';
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{const v=b.dataset.v,ex=v==='ex';
 document.querySelectorAll('#nav button').forEach(z=>z.classList.toggle('on',z===b));
-$('pf').style.display=p?'block':'none';['car','hd','wrap','ord','bar'].forEach(i=>$(i).style.display=p?'none':'');
-if(!p)size();upd()});
+$('pf').style.display=v==='pf'?'block':'none';$('ap').style.display=v==='ap'?'block':'none';['car','hd','wrap','ord','bar'].forEach(i=>$(i).style.display=ex?'':'none');
+if(v==='ap')renderAp();if(ex)size();upd()});
 $('rs').onclick=()=>{S.cash=10000;S.pos={};save();upd()};
 $('pft').onclick=e=>{const r=e.target.closest('tr');if(r&&r.dataset.s){sym=r.dataset.s;sel=null;slEdit=0;document.querySelector('#nav button').click()}};
 function upd(){const a=C[sym],l=last(sym),po=S.pos[sym];let eq=S.cash;banner();
@@ -276,6 +284,56 @@ function fillList(){const q=($('sq').value||'').trim().toLowerCase();let h='';fo
 function listSheet(){open(`<div style="display:flex;justify-content:space-between;align-items:center"><h3>${Object.keys(T).length} entreprises</h3><button data-x="1">✕</button></div><input id="sq" class="in" placeholder="Rechercher un nom ou un symbole" autocomplete="off"><p class="mu" style="margin:0 0 6px">Touche une ligne pour l’ouvrir, ★ pour l’ajouter ou la retirer du carrousel.</p><div id="sl2"></div>`);$('sq').oninput=fillList;
 $('sl2').onclick=e=>{const w=e.target.closest('[data-w]');if(w){const s=w.dataset.w,i=S.wl.indexOf(s);if(i>=0)S.wl.splice(i,1);else S.wl.push(s);save();renderCar();upd();fillList();return}
 const o=e.target.closest('[data-o]');if(o){const s=o.dataset.o;if(!S.wl.includes(s)){S.wl.unshift(s);save();renderCar()}shut();go(s);$('car').scrollLeft=0}};fillList()}
+
+let apSub='c',gid=0;const CY='#13e8d6';
+const fl=P=>{const f=a=>a&&a.map(q=>[q[0],90-q[1]]),g=a=>a&&a.map(l=>[l[0],90-l[1],l[2],90-l[3]]);return{...P,c:f(P.c),z:f(P.z),kp:f(P.kp),o:f(P.o),a:f(P.a),k:g(P.k),d:g(P.d)}};
+const PA={
+A:{c:[[8,76],[22,40]],z:[[22,40],[34,14],[48,36],[62,14],[74,40]],k:[[14,40,86,40]],o:[[34,14],[62,14]],a:[[74,40],[98,78]]},
+B:{c:[[8,76],[20,44]],z:[[20,44],[30,16],[42,42],[54,16],[66,42],[78,16],[88,44]],k:[[16,14,96,14],[12,44,100,44]],a:[[88,44],[108,80]]},
+C:{c:[[6,80],[16,46]],z:[[16,46],[28,22],[40,42],[56,8],[72,42],[84,24],[94,46]],k:[[8,46,104,46]],o:[[28,22],[56,8],[84,24]],a:[[94,46],[112,80]]},
+D:{k:[[10,10,92,56],[6,50,88,74]],z:[[16,16],[22,50],[34,26],[44,58],[54,36],[64,64],[72,46],[80,66]],a:[[80,66],[102,38]]},
+E:{k:[[8,24,106,24]],c:[[6,8],[20,24]],zp:'M20,24 C22,72 82,78 86,26',z:[[86,26],[92,36],[98,28]],a:[[98,28],[116,8]]},
+F:{k:[[10,78,96,36]],z:[[14,72],[22,58],[34,66],[50,52],[64,8],[84,48]],a:[[84,48],[104,78]]},
+G:{kp:[[14,48],[56,22],[98,48],[56,74],[14,48]],c:[[4,36],[16,50]],z:[[20,48],[28,40],[34,56],[44,32],[52,62],[58,26],[68,56],[76,40],[84,52],[96,48]],a:[[98,48],[116,22]]},
+H:{z:[[8,10],[40,60],[64,26],[96,78]],a:[[96,78],[112,42]]},
+I:{c:[[6,8],[16,80]],z:[[16,80],[44,36],[58,56],[74,40],[94,82]],d:[[16,82,94,84]],a:[[94,82],[112,44]]},
+J:{c:[[6,8],[16,80]],z:[[16,80],[46,28],[64,62],[82,44],[100,82]],d:[[16,82,100,84]],a:[[100,82],[116,40]]}};
+const PL=[
+{P:PA.A,t:'bear',n:'Double sommet',w:'Le prix butte deux fois sur le même plafond et dessine un « M ».',g:'Cassure de la ligne de cou (le creux du M) vers le bas. Objectif : une baisse égale à la hauteur du M.'},
+{P:PA.B,t:'bear',n:'Rectangle (sortie baissière)',w:'Après une hausse, le prix rebondit entre une résistance et un support horizontaux.',g:'Cassure du support vers le bas : la baisse reprend. Objectif : la hauteur du rectangle.'},
+{P:PA.C,t:'bear',n:'Tête-épaules',w:'Trois sommets : celui du milieu (la tête) est le plus haut, encadré par deux épaules plus basses.',g:'Cassure de la ligne de cou vers le bas. Objectif : la distance entre la tête et la ligne de cou.'},
+{P:fl(PA.A),t:'bull',n:'Double creux',w:'Le prix rebondit deux fois sur le même plancher et dessine un « W ».',g:'Cassure de la ligne de cou (le sommet du W) vers le haut. Objectif : la hauteur du W.'},
+{P:fl(PA.B),t:'bull',n:'Rectangle (sortie haussière)',w:'Après une baisse, le prix oscille entre un support et une résistance horizontaux.',g:'Cassure de la résistance vers le haut : la hausse reprend. Objectif : la hauteur du rectangle.'},
+{P:fl(PA.C),t:'bull',n:'Tête-épaules inversé',w:'Trois creux : celui du milieu (la tête) est le plus bas, encadré par deux creux plus hauts.',g:'Cassure de la ligne de cou vers le haut. Objectif : la distance entre la tête et la ligne de cou.'},
+{P:PA.D,t:'bull',n:'Biseau descendant',w:'Deux lignes descendantes qui se rapprochent : les baisses s’essoufflent.',g:'Cassure de la ligne du haut vers le haut : possible retournement haussier.'},
+{P:PA.E,t:'bull',n:'Tasse avec anse',w:'Un creux arrondi (la tasse), puis une petite pause sous la résistance (l’anse).',g:'Cassure de la résistance vers le haut.'},
+{P:PA.F,t:'bear',n:'Cassure d’une ligne de tendance haussière',w:'Le prix monte en s’appuyant sur une ligne ascendante qui sert de support.',g:'Quand le prix passe sous cette ligne, la tendance haussière peut prendre fin.'},
+{P:fl(PA.D),t:'bear',n:'Biseau ascendant',w:'Deux lignes ascendantes qui se rapprochent : les hausses s’essoufflent.',g:'Cassure de la ligne du bas vers le bas : possible retournement baissier.'},
+{P:PA.G,t:'bull',n:'Losange',w:'Les oscillations s’élargissent puis se resserrent, formant un losange.',g:'Sortie du losange (ici vers le haut). Cette figure annonce souvent un retournement.'},
+{P:PA.H,t:'bull',n:'Zigzag (vagues A-B-C)',w:'Une correction en trois vagues : A baisse, B rebond, C nouvelle baisse.',g:'La fin de la vague C peut marquer la reprise de la tendance précédente, ici vers le haut.'},
+{P:PA.I,t:'bull',n:'Double creux étendu',w:'Deux creux au même niveau (ligne pointillée), séparés par un sommet en double bosse.',g:'Rebond sur le second creux, ou cassure du sommet intermédiaire vers le haut.'},
+{P:PA.J,t:'bull',n:'Double creux étendu (2ᵉ bosse plus basse)',w:'Même idée, mais la seconde bosse est plus basse que la première.',g:'Rebond sur le second creux, ou cassure du sommet intermédiaire vers le haut.'}];
+function svgp(P){const g='g'+(gid++),pl=(a,t)=>a&&a.length?`<polyline points="${a.map(q=>q.join(',')).join(' ')}" fill="none" ${t}/>`:'',
+L=(a,t)=>(a||[]).map(l=>`<line x1="${l[0]}" y1="${l[1]}" x2="${l[2]}" y2="${l[3]}" ${t}/>`).join(''),
+k='stroke="var(--tx)" stroke-width="2.4" stroke-linecap="round"',gr=`stroke="url(#${g})" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"`;
+let h=L(P.k,k)+L(P.d,'stroke="var(--tx)" stroke-width="1.5" stroke-dasharray="4 3"')+pl(P.kp,k+' stroke-linejoin="round"')+pl(P.c,`stroke="${CY}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"`);
+if(P.zp)h+=`<path d="${P.zp}" fill="none" ${gr}/>`;
+h+=pl(P.z,gr);(P.o||[]).forEach(c=>h+=`<circle cx="${c[0]}" cy="${c[1]}" r="6" fill="none" stroke="var(--tx)" stroke-width="1.5"/>`);
+if(P.a){const a=P.a,e=a[a.length-1],b=a[a.length-2],an=Math.atan2(e[1]-b[1],e[0]-b[0]),q=m=>[e[0]-9*Math.cos(an+m),e[1]-9*Math.sin(an+m)];
+h+=pl(a,`stroke="${CY}" stroke-width="3.5" stroke-linecap="round"`)+`<polygon points="${[e,q(-.45),q(.45)].map(z=>z.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${CY}"/>`}
+return`<svg viewBox="0 0 120 90" class="pt"><defs><linearGradient id="${g}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="0"><stop offset="0" stop-color="#2f6bff"/><stop offset=".55" stop-color="#f0384a"/><stop offset="1" stop-color="#8a3ffc"/></linearGradient></defs>${h}</svg>`}
+function bigC(up){const col=up?'var(--up)':'var(--dn)',yh=30,yl=210,yt=70,yb=170,x=110,T=(x2,y,t,a)=>`<text x="${x2}" y="${y+4}" font-size="12" fill="var(--tx)" text-anchor="${a||'start'}">${t}</text>`,Ln=y=>`<line x1="${x+22}" y1="${y}" x2="${x+40}" y2="${y}" stroke="var(--mu)" stroke-dasharray="3 3"/>`,tp=up?['Clôture (close)','Ouverture (open)']:['Ouverture (open)','Clôture (close)'];
+return`<svg viewBox="0 0 300 240" style="width:100%;max-width:340px;display:block;margin:0 auto"><line x1="${x}" y1="${yh}" x2="${x}" y2="${yl}" stroke="${col}" stroke-width="4"/><rect x="${x-18}" y="${yt}" width="36" height="${yb-yt}" rx="3" fill="${col}"/>${Ln(yh)}${T(x+44,yh,'Plus haut (high)')}${Ln(yt)}${T(x+44,yt,tp[0])}${Ln(yb)}${T(x+44,yb,tp[1])}${Ln(yl)}${T(x+44,yl,'Plus bas (low)')}${T(x-26,50,'Mèche haute','end')}${T(x-26,124,'Corps','end')}${T(x-26,194,'Mèche basse','end')}</svg>`}
+function mini(o,h,l,c){const y=p=>66-p*.58,col=c>=o?'var(--up)':'var(--dn)';return`<svg viewBox="0 0 40 70" style="width:40px;height:70px;flex:none"><line x1="20" y1="${y(h)}" x2="20" y2="${y(l)}" stroke="${col}" stroke-width="3"/><rect x="12" y="${Math.min(y(o),y(c))}" width="16" height="${Math.max(2,Math.abs(y(o)-y(c)))}" fill="${col}"/></svg>`}
+function candlePage(){const sh=[['Doji',mini(50,85,15,51),'Ouverture et clôture presque identiques : le marché hésite. Après une longue hausse ou baisse, il peut annoncer un retournement.'],['Marteau',mini(68,78,12,75),'Petit corps en haut et longue mèche basse : les vendeurs ont poussé le prix vers le bas, mais les acheteurs l’ont ramené. Signal haussier après une baisse.'],['Étoile filante',mini(30,86,22,24),'Petit corps en bas et longue mèche haute : les acheteurs n’ont pas réussi à tenir les sommets. Signal baissier après une hausse.'],['Marubozu',mini(20,86,20,86),'Grand corps sans mèche : le prix a avancé dans un seul sens pendant toute la période. Forte conviction.']];
+return`<div class="card"><h3>Qu’est-ce qu’une bougie ?</h3><p>Une bougie résume ce qui s’est passé sur <b>une période</b> : 1 minute, 5 minutes, 1 jour… c’est la durée que tu choisis avec le bouton en haut du graphique. Elle contient 4 prix : l’ouverture, la clôture, le plus haut et le plus bas.</p></div>
+<div class="card"><h3 class="up">Bougie haussière (verte)</h3>${bigC(1)}<p>La clôture est <b>au-dessus</b> de l’ouverture : le prix a monté pendant la période.</p></div>
+<div class="card"><h3 class="dn">Bougie baissière (rouge)</h3>${bigC(0)}<p>La clôture est <b>en dessous</b> de l’ouverture : le prix a baissé pendant la période.</p></div>
+<div class="card"><h3>Comment la lire</h3><p><b>Le corps</b> montre l’écart entre l’ouverture et la clôture. Long : les acheteurs (vert) ou les vendeurs (rouge) ont dominé. Court : le marché hésite.</p><p><b>Les mèches</b> (ou ombres) montrent jusqu’où le prix est allé avant de revenir. Une longue mèche signifie que le prix a été rejeté : il est allé loin, puis a reculé.</p><p class="mu">Selon les plateformes les couleurs peuvent être inversées ; ici vert = hausse, rouge = baisse.</p></div>
+<div class="card"><h3>Formes à connaître</h3>${sh.map(x=>`<div class="rowc">${x[1]}<div><b>${x[0]}</b><div class="mu">${x[2]}</div></div></div>`).join('')}</div>`}
+function patternPage(){return`<p class="mu" style="margin-top:0">Des formes qui reviennent souvent sur les graphiques. Ligne bleu-rouge : le prix. Trait noir : niveau clé (ligne de cou, support, résistance). Flèche cyan : direction attendue. Elles ne garantissent rien : c’est pour apprendre, pas un conseil d’investissement.</p>`+PL.map(q=>`<div class="card pc">${svgp(q.P)}<div><div><b>${q.n}</b> <span class="tag ${q.t}">${q.t==='bull'?'haussier':'baissier'}</span></div><div class="mu">${q.w}</div><div style="margin-top:4px">${q.g}</div></div></div>`).join('')}
+function renderAp(){const a=$('ap');a.innerHTML=`<div class="seg"><button data-s="c" class="${apSub==='c'?'on':''}">Bougies</button><button data-s="p" class="${apSub==='p'?'on':''}">Patterns</button></div>`+(apSub==='c'?candlePage():patternPage());
+a.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{apSub=b.dataset.s;renderAp();a.scrollTop=0})}
 function refresh(s){const q=YS[s];if(q.busy||(q.st==='live'&&Date.now()-q.ts<4000))return;load(s)}
 let rot=0;
 setInterval(()=>{if(document.hidden)return;refresh(sym);for(const s in S.pos)refresh(s);const ks=S.wl.filter(s=>s!==sym);if(ks.length)refresh(ks[rot++%ks.length])},4000);
